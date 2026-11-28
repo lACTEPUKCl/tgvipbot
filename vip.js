@@ -34,8 +34,9 @@ console.log("MongoDB connected; Stars payments ready");
 
 async function sendDonationLink(chatId, actorId, steamId) {
   try {
-    const prepared = await prepareDonationLink(mongo.db("SquadJS"), { platform: "telegram", actorId, steamId, configuredUrl: process.env.DONATION_LINK });
-    await bot.sendMessage(chatId, `Ваш SteamID: ${steamId}\nСкопируйте его. На DonatePay полностью очистите поле «Сообщение стримеру» и вставьте этот SteamID. Перед оплатой проверьте: в поле должен быть только ваш ID. Сайт может показывать чужой ID — не оставляйте его.`, {
+    const prepared = await prepareDonationLink(mongo.db("SquadJS"), { platform: "telegram", actorId, steamId });
+    await bot.sendMessage(chatId, `Ваш SteamID: <code>${steamId}</code>\nСкопируйте свой ID. На DonatePay удалите чужие данные из имени и сообщения. Вставьте ID в «Ваше имя» или «Сообщение стримеру».`, {
+      parse_mode: "HTML",
       reply_markup: { inline_keyboard: [[{ text: "Поддержать проект", url: prepared.url }]] }
     });
     await prepared.delivered();
